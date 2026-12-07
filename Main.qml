@@ -16,6 +16,9 @@ ApplicationWindow {
     property int buttonClicks: 0
     property string lastNumber:"None"
 
+    signal numberPressed(string number)
+
+
     function appendNumber(number) {
         lastNumber = number
         if (currentInput === "0") {
@@ -31,6 +34,16 @@ ApplicationWindow {
         lastNumber ="None"
         currentInput = "0"
         buttonClicks = 0
+    }
+
+    Connections {
+        target: window
+
+        function onNumberPressed(number) {
+            console.log("Number pressed:", number)
+
+            window.appendNumber(number)
+        }
     }
 
     ColumnLayout {
@@ -87,28 +100,28 @@ ApplicationWindow {
                 text: "7"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.appendNumber("7")
+                onClicked: window.numberPressed("7")
             }
 
             Button {
                 text: "8"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.appendNumber("8")
+                onClicked: window.numberPressed("8")
             }
 
             Button {
                 text: "9"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.appendNumber("9")
+                onClicked: window.numberPressed("9")
             }
 
             Button {
                 text: "5"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.appendNumber("5")
+                onClicked: window.numberPressed("5")
             }
 
             Button {
