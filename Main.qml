@@ -12,38 +12,8 @@ ApplicationWindow {
     title: "My First Calculator"
     color: "#202124"
 
-    property string currentInput: "0"
-    property int buttonClicks: 0
-    property string lastNumber:"None"
-
-    signal numberPressed(string number)
-
-
-    function appendNumber(number) {
-        lastNumber = number
-        if (currentInput === "0") {
-            currentInput = number
-        } else {
-            currentInput += number
-        }
-
-        buttonClicks++
-    }
-
-    function clearDisplay() {
-        lastNumber ="None"
-        currentInput = "0"
-        buttonClicks = 0
-    }
-
-    Connections {
-        target: window
-
-        function onNumberPressed(number) {
-            console.log("Number pressed:", number)
-
-            window.appendNumber(number)
-        }
+    CalculatorBackend {
+        id: calculatorBackend
     }
 
     ColumnLayout {
@@ -63,12 +33,12 @@ ApplicationWindow {
                 spacing: 5
 
                 Text {
-                    text: "Button presses: " + window.buttonClicks
+                    text: "Button presses: " + calculatorBackend.buttonClicks
                     color: "#AAAAAA"
                     font.pixelSize: 12
                 }
                 Text {
-                    text: "Last number pressed: " + window.lastNumber
+                    text: "Last number pressed: " + calculatorBackend.lastNumber
                     color: "#AAAAAA"
                     font.pixelSize: 12
                 }
@@ -77,7 +47,7 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
 
-                    text: window.currentInput
+                    text: calculatorBackend.currentInput
                     color: "white"
                     font.pixelSize: 32
 
@@ -100,42 +70,42 @@ ApplicationWindow {
                 text: "7"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.numberPressed("7")
+                onClicked: calculatorBackend.appendNumber("7")
             }
 
             Button {
                 text: "8"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.numberPressed("8")
+                onClicked: calculatorBackend.appendNumber("8")
             }
 
             Button {
                 text: "9"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.numberPressed("9")
+                onClicked: calculatorBackend.appendNumber("9")
             }
 
             Button {
                 text: "5"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.numberPressed("5")
+                onClicked: calculatorBackend.appendNumber("5")
             }
 
             Button {
                 text: "Clear"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.clearDisplay()
+                onClicked: calculatorBackend.clearDisplay()
             }
 
             Button {
                 text: "Reset clicks"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                onClicked: window.buttonClicks = 0
+                onClicked: calculatorBackend.resetButtonClicks()
             }
         }
     }
